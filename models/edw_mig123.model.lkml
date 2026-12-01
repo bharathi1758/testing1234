@@ -61,6 +61,10 @@ explore: test_error_records {
       relationship: one_to_many
     }
 }
+explore: sales_summary {
+  label: "Sales_Summary"
+  description: "Department wise total sales"
+}
 # explore: demo_bill_table {
 #   join: customer_table {
 #     type: left_outer
