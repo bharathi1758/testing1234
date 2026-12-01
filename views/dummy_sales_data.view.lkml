@@ -67,6 +67,17 @@ view: dummy_sales_data {
     type: number
     sql: ${TABLE}.sales_amount ;;
   }
+
+  parameter: select_metric {
+    type: unquoted
+    allowed_value: {label:"Sales" value:"sales_amount"}
+    allowed_value: {label:"Profit" value:"profit"}
+
+  }
+   measure: dynamic_metric {
+     type: sum
+    sql: ${TABLE}.{% parameter select_metric %} ;;
+   }
   # dimension: country_flag {
   #   label: "Country Flag"
   #   type: string
