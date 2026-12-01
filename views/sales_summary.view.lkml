@@ -4,7 +4,7 @@ view: sales_summary {
     department,
     COUNT(employee_id) as total_emp,
     SUM(sales_amount) as total_sales
-    FROM dummy_sales_data
+    FROM ${dummy_sales_data.SQL_TABLE_NAME}
     GROUP BY 1;;
   }
   dimension: department {type: string sql: ${TABLE}.department;;}
