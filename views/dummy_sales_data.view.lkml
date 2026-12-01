@@ -121,6 +121,8 @@ view: dummy_sales_data {
   ;;
   }
 
+
+
   set: detail {
     fields: [
         employee_id,

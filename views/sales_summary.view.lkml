@@ -10,6 +10,10 @@ view: sales_summary {
   dimension: department {type: string sql: ${TABLE}.department;;}
   dimension: total_emp {type: number sql: ${TABLE}.total_emp;;}
   measure: total_sales{type: sum sql: ${TABLE}.total_sales;;}
+  filter: department_filter {
+    type: string
+    suggest_dimension: department
+  }
   }
   # # You can specify the table name if it's different from the view name:
   # sql_table_name: my_schema_name.tester ;;
