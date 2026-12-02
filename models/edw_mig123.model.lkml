@@ -66,6 +66,9 @@ explore: sales_summary {
   description: "Department wise total sales"
 
 }
+explore: netflix_data {
+  label: "Netflix_data"
+}
 
 
 # explore: demo_bill_table {
