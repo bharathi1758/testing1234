@@ -252,6 +252,19 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
   dimension: order_status {
     sql: ${TABLE}.order_status ;;
   }
+  dimension: sales {
+    type: number
+    sql: ${TABLE}.sales ;;
+  }
+  dimension: profit {
+    type: number
+    sql: ${TABLE}.profit ;;
+  }
+
+  dimension: cost {
+    type: number
+    sql: ${TABLE}.cost ;;
+  }
 
   measure: total_orders {
     type: count
