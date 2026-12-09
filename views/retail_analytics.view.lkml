@@ -282,4 +282,41 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
     sql: ${TABLE}.rating ;;
   }
 
+  parameter: metric_selector {
+    type: unquoted
+
+    allowed_value: {
+      label: "Sales"
+      value: "sales"
+    }
+
+    allowed_value: {
+      label: "Profit"
+      value: "profit"
+    }
+
+    allowed_value: {
+      label: "Cost"
+      value: "cost"
+    }
+
+    default_value: "sales"
+  }
+
+  measure: selected_metric {
+    type: sum
+
+    sql:
+      CASE
+        WHEN {% parameter metric_selector %} = 'sales'
+          THEN ${TABLE}.sales
+
+      WHEN {% parameter metric_selector %} = 'profit'
+      THEN ${TABLE}.profit
+
+      WHEN {% parameter metric_selector %} = 'cost'
+      THEN ${TABLE}.cost
+      END ;;
+  }
+
 }
