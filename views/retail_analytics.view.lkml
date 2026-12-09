@@ -281,7 +281,6 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
     type: average
     sql: ${TABLE}.rating ;;
   }
-
   parameter: metric_selector {
     type: unquoted
 
@@ -302,21 +301,26 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
 
     default_value: "sales"
   }
-
   measure: selected_metric {
-    type: sum
+    type: number
 
     sql:
-      CASE
-        WHEN {% parameter metric_selector %} = 'sales'
-          THEN ${TABLE}.sales
+      {% if metric_selector._parameter_value == "'sales'" %}
+          ${total_sales}
 
-      WHEN {% parameter metric_selector %} = 'profit'
-      THEN ${TABLE}.profit
+      {% elsif metric_selector._parameter_value == "'profit'" %}
+      ${total_profit}
 
-      WHEN {% parameter metric_selector %} = 'cost'
-      THEN ${TABLE}.cost
-      END ;;
+      {% elsif metric_selector._parameter_value == "'cost'" %}
+      ${total_cost}
+
+      {% else %}
+      ${total_sales}
+
+      {% endif %}
+      ;;
   }
+
+
 
 }
