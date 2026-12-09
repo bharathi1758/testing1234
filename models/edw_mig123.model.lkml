@@ -69,6 +69,9 @@ explore: sales_summary {
 explore: netflix_data {
   label: "Netflix_data"
 }
+explore: retail_analytics {
+  label: "Retail_analytics"
+}
 
 
 # explore: demo_bill_table {
