@@ -230,7 +230,13 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
   }
 
   dimension: category {
+
     sql: ${TABLE}.category ;;
+
+    link: {
+      label: "Advanced Analysis"
+      url: "https://capgeminiapac.cloud.looker.com/dashboards/219?Category={{ rendered_value }}"
+    }
   }
 
   dimension: city {
@@ -271,6 +277,12 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
   }
 
   measure: total_sales {
+    drill_fields: [
+      order_id,
+      customer_name,
+      product_name,
+      city
+    ]
     type: sum
     sql: ${TABLE}.sales ;;
   }
@@ -333,6 +345,7 @@ SELECT 1075,'2025-11-28','Varun Saxena','Consumer','Dining Chair','Furniture','B
       {% endif %}
       ;;
   }
+
 
 
 
